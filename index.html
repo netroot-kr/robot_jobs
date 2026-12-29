@@ -104,7 +104,7 @@
           <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
         </div>
         <div class="mt-1.5 flex items-baseline gap-1.5">
-          <span id="kpiTotalCount" class="text-2xl font-extrabold text-slate-900">16</span>
+          <span id="kpiTotalCount" class="text-2xl font-extrabold text-slate-900">15</span>
           <span class="text-xs text-slate-500">개사 접수 중</span>
         </div>
       </div>
@@ -114,8 +114,8 @@
           <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
         </div>
         <div class="mt-1.5 flex items-baseline gap-1.5">
-          <span id="kpiLocalCount" class="text-2xl font-extrabold text-slate-900">9</span>
-          <span class="text-xs text-slate-500">개사 (영천 4 · 영남 5)</span>
+          <span id="kpiLocalCount" class="text-2xl font-extrabold text-slate-900">8</span>
+          <span class="text-xs text-slate-500">개사 (영천 4 · 영남 4)</span>
         </div>
       </div>
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -162,6 +162,22 @@
       </div>
     </section>
 
+
+    <!-- Weekly New Postings Highlight Strip -->
+    <section id="weeklyNewBanner" class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-rose-950">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white tracking-wide shrink-0 mt-0.5 sm:mt-0">NEW</span>
+        <p class="leading-snug">
+          <strong class="font-bold">12월 5주차 정선 15개 공고 중 신규(NEW) <span id="weeklyNewCount">5</span>건(33.3%)</strong>이 맨 앞쪽에 하이라이트 배치되었습니다.
+          <span class="text-rose-700 block sm:inline sm:ml-1">(구영테크 영천공장 · 뉴로메카 포항 · 재원이엔아이 · ⚡일진전기 · ⚡두산퓨얼셀)</span>
+        </p>
+      </div>
+      <button id="btnToggleNewOnly" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-300 bg-white text-rose-700 hover:bg-rose-600 hover:text-white transition shrink-0">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>NEW 공고만 보기</span>
+      </button>
+    </section>
+
     <!-- Filter & Search Controls -->
     <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
       <!-- Listing Mode + Region Tabs -->
@@ -190,7 +206,7 @@
             <input id="searchInput" type="text" placeholder="기업명, 직무, 지역 검색..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
           </div>
           <select id="sortSelect" aria-label="정렬 기준" class="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="region">권역순 정렬</option>
+            <option value="region">신규(NEW)·권역순 정렬</option>
             <option value="salaryDesc">평균연봉 높은순</option>
             <option value="employeesDesc">사원수 많은순</option>
           </select>
@@ -201,7 +217,7 @@
     <!-- Results Count + Reset -->
     <div class="flex items-center justify-between gap-2">
       <p class="text-sm text-slate-600">
-        총 <strong id="visibleCount" class="text-slate-900">12</strong>개 공고/기업이 표시되고 있습니다.
+        총 <strong id="visibleCount" class="text-slate-900">15</strong>개 공고/기업이 표시되고 있습니다.
         <span class="hidden sm:inline text-xs text-slate-400 ml-1">카드를 누르면 상세 정보가 열리고, 파란 버튼을 누르면 사람인 공고로 바로 이동합니다.</span>
       </p>
       <button id="btnResetFilters" type="button" class="hidden text-xs font-semibold text-blue-600 hover:text-blue-800 underline">
@@ -478,6 +494,192 @@
   <script>
     const DEFAULT_COMPANIES = [
       {
+            "id": "open_kooyoung_new",
+            "isOpenNow": true,
+            "isNew": true,
+            "isEnergyElectricGroup": false,
+            "deadlineText": "~2027.01.17(일) / 상시채용",
+            "jobTitle": "영천공장 품질경영팀 현장직(~01.17) · 전산/생산기술 부문 모집 (5건)",
+            "portalLabel": "사람인 바로 지원",
+            "name": "㈜구영테크 (영천공장)",
+            "region": "영천 지역",
+            "shortLocation": "경북 영천시",
+            "address": "경북 영천시 북안면 북안공단길 38 (영천공장)",
+            "scaleType": "중견기업",
+            "employees": 364,
+            "employeesText": "사원수 364명 (2026.09)",
+            "revenueText": "별도 1,865억 (연결 4,262억)",
+            "startingSalaryText": "직무별 협의 (상여금·각종 수당)",
+            "avgSalaryText": "평균연봉 약 6,147만 원",
+            "avgSalaryNum": 6147,
+            "salarySource": "캐치 기준",
+            "summary": "현대·기아차 품질 5스타를 달성한 코스닥 상장 중견 자동차부품 기업으로, 2026.12.29 기준 영천공장 품질경영팀 현장직(~01.17) 등 총 5건의 채용이 진행 중입니다.",
+            "strengths": [
+                  "12월 5주차 신규 발굴 — 영천 북안공단 소재 중견기업으로 기숙사 및 통근버스 운영",
+                  "평균연봉 약 6,147만 원(캐치 기준), 생산직 평균 근속연수 9년 이상의 높은 고용 안정성",
+                  "프레스·용접·자동화 조립 일관 생산라인 보유 및 글로벌 강소기업 1000+ 선정"
+            ],
+            "skills": [
+                  "협동로봇 운용",
+                  "전기기능사",
+                  "전기산업기사"
+            ],
+            "fitDetail": "자동화 프레스·조립 라인의 공정 품질관리 및 현장 설비 운용에서 전기기능사·전기산업기사 자격과 로봇 자동화 이해도가 강점으로 작용합니다.",
+            "applyMethod": "사람인 ㈜구영테크 채용 페이지에서 영천공장 품질경영팀(~01.17) 등 진행 공고 확인 후 온라인 지원할 수 있습니다.",
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/aFRNTWNEa0U2RU5Yci9GWE94d0VwQT09/company_nm/(%EC%A3%BC)%EA%B5%AC%EC%98%81%ED%85%8C%ED%81%AC",
+            "firstListedDate": "2026-12-29",
+            "weeksListed": 1
+      },
+      {
+            "id": "open_neuromeka_new",
+            "isOpenNow": true,
+            "isNew": true,
+            "isEnergyElectricGroup": false,
+            "deadlineText": "접수 중 (진행 공고 11건)",
+            "jobTitle": "회로(H/W)·전장설계 엔지니어(포항) 및 협동로봇 부문 수시채용 (11건)",
+            "portalLabel": "사람인 바로 지원",
+            "name": "㈜뉴로메카 (포항지사 포함)",
+            "region": "영남권",
+            "shortLocation": "경북 포항시 / 서울 성동구",
+            "address": "경북 포항시 북구 흥해읍 영일만산단로118번길 162 (포항지사·생산본부)",
+            "scaleType": "중소기업",
+            "employees": 147,
+            "employeesText": "사원수 147명 (2026.09)",
+            "revenueText": "별도 182억 (연결 190억)",
+            "startingSalaryText": "경력무관 협의 (면접 후 결정)",
+            "avgSalaryText": "평균연봉 약 6,500만 원",
+            "avgSalaryNum": 6500,
+            "salarySource": "캐치 기준",
+            "summary": "대표 협동로봇 '인디(Indy)'를 제조하는 코스닥 상장 로봇 전문기업으로, 2026.12.23 등록 포항지사 회로·전장설계 공고 등 총 11건(경력무관 다수)이 진행 중입니다.",
+            "strengths": [
+                  "12월 5주차 신규 등록 — 포항 영일만산단 생산본부 회로(H/W)·전장설계 엔지니어 채용 활성",
+                  "포스코 공정 자동화 협력 및 대구·경북 로봇 특화단지 핵심 참여 기업으로 성장성 우수",
+                  "평균연봉 약 6,500만 원(캐치 기준), 자율근무제 및 탄력근무제 운영"
+            ],
+            "skills": [
+                  "협동로봇 운용",
+                  "전기기능사",
+                  "전기산업기사"
+            ],
+            "fitDetail": "학과 주력 실습 분야인 협동로봇 운용·티칭과 제어기 전장/회로 이해도, 전기산업기사 자격이 직무와 100% 직결됩니다.",
+            "applyMethod": "사람인 ㈜뉴로메카 채용 페이지에서 포항지사 전장설계 및 로봇 부문 11건의 공고를 확인 후 바로 지원할 수 있습니다.",
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/djc0QW1pUTNWcnlRT2VVZXBTVlJwdz09/company_nm/(%EC%A3%BC)%EB%89%B4%EB%A1%9C%EB%A9%94%EC%B9%B4",
+            "firstListedDate": "2026-12-29",
+            "weeksListed": 1
+      },
+      {
+            "id": "open_jaewon_eni_new",
+            "isOpenNow": true,
+            "isNew": true,
+            "isEnergyElectricGroup": false,
+            "deadlineText": "~2027.01.25(월)",
+            "jobTitle": "자동화 설비 시스템(PLC & 설계) 신입(김해) · 2D CAD설계(포항) 모집",
+            "portalLabel": "사람인 바로 지원",
+            "name": "㈜재원이엔아이",
+            "region": "영남권",
+            "shortLocation": "경북 포항시 / 경남 김해시",
+            "address": "경북 포항시 남구 정몽주로861번길 28-16 (본사) / 경남 김해 사업장",
+            "scaleType": "중소기업",
+            "employees": 21,
+            "employeesText": "사원수 21명",
+            "revenueText": "약 96억 원 (95.7억)",
+            "startingSalaryText": "신입 연봉 3,600만 원 명시",
+            "avgSalaryText": "신입 연봉 3,600만 원 (경력별 상향)",
+            "avgSalaryNum": 3600,
+            "salarySource": "사람인 공고 기준",
+            "summary": "전기회로 개폐·보호장치 및 공정 자동화 시스템(PLC·HMI·전장설계) 전문기업으로, 2026.12.26 신규 공고로 신입(고졸 이상, 연봉 3,600만 원)을 모집 중입니다.",
+            "strengths": [
+                  "12월 5주차 신규 등록(12.26) — 신입 전용 공고로 연봉 3,600만 원 명확히 공개",
+                  "포항 본사(2D CAD/전장설계) 및 김해(PLC & 자동화 설비 설계) 영남권 동시 모집",
+                  "성과급·상여금·인센티브제 및 자유복장·자유로운 연차 사용 등 합리적 근무문화"
+            ],
+            "skills": [
+                  "협동로봇 운용",
+                  "전기기능사",
+                  "전기산업기사"
+            ],
+            "fitDetail": "PLC 제어, HMI 터치스크린 연동, 전기제어 및 2D 전장설계 실습과 전기기능사·전기산업기사 자격이 완벽히 부합하는 신입 실무 포지션입니다.",
+            "applyMethod": "사람인 공고(rec_idx=55935199)에서 김해 PLC 신입 및 포항 CAD·전장설계 요강 확인 후 즉시 지원할 수 있습니다.",
+            "applyUrl": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55935199",
+            "firstListedDate": "2026-12-29",
+            "weeksListed": 1
+      },
+      {
+            "id": "open_iljin_electric_new",
+            "isOpenNow": true,
+            "isNew": true,
+            "isEnergyElectricGroup": true,
+            "deadlineText": "접수 중 (진행 공고 9건)",
+            "jobTitle": "[에너지·전력기기 유사군] 화성공장 차단기 시공팀 현장직(경력무관) 외 9건",
+            "portalLabel": "사람인 바로 지원",
+            "name": "일진전기㈜",
+            "region": "수도권",
+            "shortLocation": "경기 화성시 / 충남 홍성",
+            "address": "경기도 화성시 병점구 (화성공장) / 충남 홍성군 (홍성공장)",
+            "scaleType": "중견기업",
+            "employees": 1148,
+            "employeesText": "사원수 1,148명 (2026.06)",
+            "revenueText": "별도 2조 182억 (연결 2조 446억)",
+            "startingSalaryText": "직무별 협의 (면접 후 결정)",
+            "avgSalaryText": "평균연봉 약 5,900만 원",
+            "avgSalaryNum": 5900,
+            "salarySource": "캐치 기준",
+            "summary": "[에너지·전기정비 유사 기업군] 초고압 전력케이블·변압기·차단기를 제조하는 매출 2조 원대 코스피 상장 중견기업으로, 화성공장 차단기 시공팀(경력무관) 등 9건이 진행 중입니다.",
+            "strengths": [
+                  "12월 5주차 신규 발굴 — 매출 2조 원 돌파 글로벌 전력망 핵심 중전기기 중견기업",
+                  "진행 공고 9건 중 경력무관 7건 포함(화성공장 차단기 시공팀 현장직 등 즉시 지원 가능)",
+                  "두산에너빌리티·효성중공업·LS일렉트릭과 동일한 전력설비·전기정비 핵심 커리어 경로"
+            ],
+            "skills": [
+                  "전기정비·에너지",
+                  "전기산업기사",
+                  "전기기능사"
+            ],
+            "fitDetail": "고압 차단기·변압기 시공 및 전력기기 시험·정비 직무에서 전기산업기사·전기기능사 자격과 전기회로 실무 역량이 핵심 경쟁력이 됩니다.",
+            "applyMethod": "사람인 일진전기㈜ 채용 페이지에서 화성공장·홍성공장 진행 공고 9건 확인 후 온라인 지원할 수 있습니다.",
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/VTF0RGFvdXBMRHo0c08wdnlJNmJrZz09/company_nm/%EC%9D%BC%EC%A7%84%EC%A0%84%EA%B8%B0(%EC%A3%BC)",
+            "firstListedDate": "2026-12-29",
+            "weeksListed": 1
+      },
+      {
+            "id": "open_doosan_fuelcell_new",
+            "isOpenNow": true,
+            "isNew": true,
+            "isEnergyElectricGroup": true,
+            "deadlineText": "~2027.01.03(일) / ~2027.01.04(월)",
+            "jobTitle": "[에너지·발전정비 유사군] 연료전지 현장정비 인턴(~01.03) · 채용연계형 기술계약직(~01.04)",
+            "portalLabel": "두산 공식 채용 지원",
+            "name": "두산퓨얼셀㈜",
+            "region": "기타지역",
+            "shortLocation": "전북 익산시 / 군산시",
+            "address": "전북 익산시 석암로7길 100 (익산공장) / 전북 군산시 새만금산단3로 324",
+            "scaleType": "대기업",
+            "employees": 750,
+            "employeesText": "사원수 750명 (2026.09)",
+            "revenueText": "별도 4,549억 원 (2025.12)",
+            "startingSalaryText": "두산그룹 내규 (인턴·채용연계형)",
+            "avgSalaryText": "평균연봉 약 7,900만 원",
+            "avgSalaryNum": 7900,
+            "salarySource": "캐치 기준",
+            "summary": "[에너지·전기정비 유사 기업군] 두산에너빌리티와 같은 두산그룹 친환경 발전용 연료전지 대기업으로, 12.24 신규 오픈한 채용연계형 기술계약직(~01.04)과 연료전지 현장정비 인턴(~01.03)을 모집 중입니다.",
+            "strengths": [
+                  "12월 5주차 신규 등록 — 연료전지 현장정비 인턴(~01.03) & 채용연계형 기술계약직(~01.04) 동시 모집",
+                  "우리 학과 두산에너빌리티 전기정비 합격 사례와 직결되는 두산그룹 에너지 핵심 계열사",
+                  "평균연봉 약 7,900만 원(캐치 기준), 전문대졸 전기산업기사 보유자 합격 사례 다수"
+            ],
+            "skills": [
+                  "전기정비·에너지",
+                  "전기산업기사",
+                  "전기기능사",
+                  "협동로봇 운용"
+            ],
+            "fitDetail": "발전용 연료전지 설비의 현장 전기정비·유지보수 및 자동화 계측 관리에서 전기산업기사·전기기능사 자격과 로봇·자동화 설비 운용 역량이 최고 수준으로 우대됩니다.",
+            "applyMethod": "두산그룹 공식 채용 포털(Career DOOSAN 전문/생산/계약직 탭)에서 공고 선택 후 온라인 지원할 수 있습니다.",
+            "applyUrl": "https://career.doosan.com/dsp/sa/RecList.jsp?q_REC_TYPE=C_REC_TYPE_05",
+            "firstListedDate": "2026-12-29",
+            "weeksListed": 1
+      },
+      {
             "id": "open_hanjung",
             "isOpenNow": true,
             "isEnergyElectricGroup": false,
@@ -509,7 +711,10 @@
             ],
             "fitDetail": "ESS·EV 냉각/전장 모듈 CS 및 생산·품질관리 직무에서 전기기능사·전기산업기사 자격과 자동화 공정 이해도가 직접적으로 강점이 됩니다.",
             "applyMethod": "사람인 ㈜한중엔시에스 진행 중 공고 페이지에서 희망 직무(CS / 품질·생산관리 / 생산직)를 선택해 즉시 온라인 지원할 수 있습니다.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/Smw1N0hIYVczZjZnclNSOW5vSjNIZz09/company_nm/(%EC%A3%BC)%ED%95%9C%EC%A4%91%EC%97%94%EC%8B%9C%EC%97%90%EC%8A%A4"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/Smw1N0hIYVczZjZnclNSOW5vSjNIZz09/company_nm/(%EC%A3%BC)%ED%95%9C%EC%A4%91%EC%97%94%EC%8B%9C%EC%97%90%EC%8A%A4",
+            "isNew": false,
+            "firstListedDate": "2026-12-16",
+            "weeksListed": 3
       },
       {
             "id": "open_youngjin",
@@ -543,40 +748,10 @@
             ],
             "fitDetail": "자동차 부품 생산기술, 공정QC, 설비보전, 연구개발 지원 직무에서 전기 자격증과 자동화 설비 운용 실습 경험이 높게 평가됩니다.",
             "applyMethod": "사람인 ㈜영진 채용 현황 페이지에서 진행 중인 영천 연구개발팀·공정QC 등 공고를 확인하고 즉시 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/ZDUxZVBXT2QwU0VLYXNSdmVwV1ErUT09/company_nm/(%EC%A3%BC)%EC%98%81%EC%A7%84"
-      },
-      {
-            "id": "open_gmtech",
-            "isOpenNow": true,
-            "isEnergyElectricGroup": false,
-            "deadlineText": "접수 중 (진행 공고 6건)",
-            "jobTitle": "[영천] 자동차부품 조립 · 현장직/생산 부문 모집 (6건)",
-            "portalLabel": "사람인 바로 지원",
-            "name": "㈜지엠텍",
-            "region": "영천 지역",
-            "shortLocation": "경북 영천시",
-            "address": "경북 영천시 (자동차부품 제조 사업장)",
-            "scaleType": "중소기업",
-            "employees": 17,
-            "employeesText": "외부감사법인 중소기업",
-            "revenueText": "약 151억 원",
-            "startingSalaryText": "공고별 상이 (면접 후 결정)",
-            "avgSalaryText": "면접 후 결정 (사람인 공고 확인)",
-            "avgSalaryNum": null,
-            "salarySource": "사람인 공고 기준",
-            "summary": "영천 지역에서 자동차부품 및 하우징 조립·생산을 수행하는 제조 기업으로, 2026.12.29 기준 사람인에서 6건의 현장·생산 채용이 진행 중입니다.",
-            "strengths": [
-                  "영천 지역 내 즉시 취업이 가능한 현장·조립·생산 부문 공고 6건 동시 접수 중",
-                  "경력무관·초보 가능 포지션이 많아 졸업예정자 및 졸업 1년 내 실무 진입 장벽이 낮음",
-                  "자동차부품 자동화 조립 라인 현장 경험을 빠르게 축적할 수 있는 지역 기반 기업"
-            ],
-            "skills": [
-                  "협동로봇 운용",
-                  "전기기능사"
-            ],
-            "fitDetail": "생산 라인 설비 운용 및 조립 자동화 공정에서 협동로봇·전기 기초 실무 역량이 현장 적응력 강점으로 작용합니다.",
-            "applyMethod": "사람인 ㈜지엠텍 진행 중 공고 페이지에서 영천 사업장 모집 부문을 선택해 온라인 지원할 수 있습니다.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/alJhOFBTcmlRdmw1dHJmQlFkeGxldz09/company_nm/(%EC%A3%BC)%EC%A7%80%EC%97%A0%ED%85%8D"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/ZDUxZVBXT2QwU0VLYXNSdmVwV1ErUT09/company_nm/(%EC%A3%BC)%EC%98%81%EC%A7%84",
+            "isNew": false,
+            "firstListedDate": "2026-12-16",
+            "weeksListed": 3
       },
       {
             "id": "target_hwashin",
@@ -610,7 +785,10 @@
             ],
             "fitDetail": "차체·배터리팩 케이스 용접 로봇 운용, PLC 설비보전, 전기설비 관리 직무에서 전기 자격과 로봇 자동화 실습 경험이 핵심 경쟁력입니다.",
             "applyMethod": "사람인 ㈜화신 진행 중 공고 페이지에서 모집 직무·지원 자격을 확인하고 온라인 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/ZzhVcW5OOXdGbVlreDg2YndKUzV5QT09/company_nm/(%EC%A3%BC)%ED%99%94%EC%8B%A0"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/ZzhVcW5OOXdGbVlreDg2YndKUzV5QT09/company_nm/(%EC%A3%BC)%ED%99%94%EC%8B%A0",
+            "isNew": false,
+            "firstListedDate": "2026-12-16",
+            "weeksListed": 3
       },
       {
             "id": "open_doosan_enerbility",
@@ -645,7 +823,10 @@
             ],
             "fitDetail": "전기산업기사 등 전기 자격 기반의 발전·플랜트 전기정비/설비보전 역량에 협동로봇·자동화 실무 경험을 결합하면 차별화된 융합 인재로 어필할 수 있습니다.",
             "applyMethod": "사람인 두산에너빌리티㈜ 진행 중 공고(32건)에서 신입·경력무관 및 전기/설비/생산기술 포지션을 확인하고 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/aUVEN0tJbHltc1FHUW1icmZNSjViZz09/company_nm/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0(%EC%A3%BC)"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/aUVEN0tJbHltc1FHUW1icmZNSjViZz09/company_nm/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0(%EC%A3%BC)",
+            "isNew": false,
+            "firstListedDate": "2026-12-21",
+            "weeksListed": 2
       },
       {
             "id": "open_hyosung_heavy",
@@ -679,108 +860,10 @@
             ],
             "fitDetail": "초고압 변압기·차단기 시험, 수배전·전력설비 품질/보전, 자동화 공정 관리에서 전기산업기사·전기기능사 자격이 핵심 우대 요소입니다.",
             "applyMethod": "사람인 효성중공업㈜ 창원1공장 진행 중 공고 페이지(5건)에서 신입/경력무관 해당 직무를 확인 후 온라인 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/SnpoMnhJMldHSFRHU3h6Ymo0czlsZz09/company_nm/%ED%9A%A8%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85(%EC%A3%BC)%20%EC%B0%BD%EC%9B%901%EA%B3%B5%EC%9E%A5"
-      },
-      {
-            "id": "open_vodarobotics",
-            "isOpenNow": true,
-            "isEnergyElectricGroup": false,
-            "deadlineText": "~2027.01.02(토)",
-            "jobTitle": "경북지사 3D비전 및 로봇 엔지니어 & 영업 (경력무관)",
-            "portalLabel": "사람인 바로 지원",
-            "name": "㈜보다로보틱스 (경북지사)",
-            "region": "영남권",
-            "shortLocation": "경북 구미시 (경북지사)",
-            "address": "경북 구미시 (경북지사 근무)",
-            "scaleType": "중소기업",
-            "employees": 25,
-            "employeesText": "로봇·3D비전 전문기업",
-            "revenueText": "성장형 기술기업",
-            "startingSalaryText": "면접 후 결정",
-            "avgSalaryText": "면접 후 결정 (사람인 공고 확인)",
-            "avgSalaryNum": null,
-            "salarySource": "사람인 공고 기준",
-            "summary": "3D 비전과 산업용·협동로봇을 결합한 자동화 솔루션을 공급하는 로봇 전문기업으로, 경북지사 신입·경력무관 로봇 엔지니어를 모집 중입니다.",
-            "strengths": [
-                  "경북지사 구미/대구 인근 근무 및 2027.01.02(토) 마감으로 빠른 전형 진행",
-                  "경력무관 지원 가능 — 3D 비전·협동로봇 셋업 및 시운전 실무에 바로 투입 가능",
-                  "마감일 2027.01.02(토)까지 여유 있게 포트폴리오 보완 후 지원 가능"
-            ],
-            "skills": [
-                  "협동로봇 운용",
-                  "전기기능사"
-            ],
-            "fitDetail": "협동로봇 티칭, 3D 비전 연동, 로봇 셀 전기 배선 및 시운전 역량이 직무와 100% 일치합니다.",
-            "applyMethod": "사람인 ㈜보다로보틱스 경북지사 채용공고(rec_idx=55472547)에서 온라인 즉시 지원할 수 있습니다.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55472547"
-      },
-      {
-            "id": "open_yujinrobot",
-            "isOpenNow": true,
-            "isEnergyElectricGroup": false,
-            "deadlineText": "접수 중 (진행 공고 7건)",
-            "jobTitle": "스마트자동화시스템(대구지사 포함) · 로봇/제어 부문 7건 모집",
-            "portalLabel": "사람인 바로 지원",
-            "name": "㈜유진로봇 (대구지사 포함)",
-            "region": "영남권",
-            "shortLocation": "대구광역시 / 인천 송도",
-            "address": "대구지사 및 인천 연수구 송도 본사",
-            "scaleType": "중견기업",
-            "employees": 195,
-            "employeesText": "코스닥 상장사 (약 195명)",
-            "revenueText": "약 490억 원대",
-            "startingSalaryText": "신입 연봉 3,800만~4,200만 원대 참고",
-            "avgSalaryText": "평균연봉 약 5,600만 원대",
-            "avgSalaryNum": 5600,
-            "salarySource": "사람인·캐치 참고",
-            "summary": "국내 1세대 로봇 코스닥 상장사로 자율주행 물류로봇(AMR) 및 스마트팩토리 솔루션을 영위하며, 2026.12.29 기준 대구지사 포함 7건의 채용이 진행 중입니다.",
-            "strengths": [
-                  "대구지사 스마트자동화시스템 포지션 포함, 현재 사람인에서 7건(신입 포함) 동시 채용 중",
-                  "자율주행 AMR 및 공장 자동화(FA) 턴키 프로젝트 경험이 풍부한 국내 대표 로봇 상장사",
-                  "로봇 제어·전장·설비 시운전 경력을 체계적으로 쌓기 좋은 환경"
-            ],
-            "skills": [
-                  "협동로봇 운용",
-                  "전기기능사",
-                  "전기산업기사"
-            ],
-            "fitDetail": "스마트자동화시스템 구축·셋업, PLC/전장 제어, 로봇 시운전 직무에 전공 실습과 전기 자격증이 직접 매칭됩니다.",
-            "applyMethod": "사람인 ㈜유진로봇 진행 중 공고 페이지(7건)에서 신입·대구지사 해당 공고를 선택해 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/eVpwVlc1bkRPeE93SnM5bnNrYnd2QT09/company_nm/(%EC%A3%BC)%EC%9C%A0%EC%A7%84%EB%A1%9C%EB%B4%87"
-      },
-      {
-            "id": "open_hrtrobotics",
-            "isOpenNow": true,
-            "isEnergyElectricGroup": false,
-            "deadlineText": "채용시 마감 (3건 진행 중)",
-            "jobTitle": "로봇사업부 기술 엔지니어 · 자동화사업부(전기/제어) 모집",
-            "portalLabel": "사람인 바로 지원",
-            "name": "㈜에이치알티로보틱스",
-            "region": "영남권",
-            "shortLocation": "대구 달성군",
-            "address": "대구광역시 달성군 유가읍 테크노대로",
-            "scaleType": "중소기업",
-            "employees": 45,
-            "employeesText": "덕우전자 계열사 (로봇 SI)",
-            "revenueText": "자동화·로봇 전문 계열사",
-            "startingSalaryText": "면접 후 결정 (성과급·복지 지원)",
-            "avgSalaryText": "면접 후 결정 (사람인 공고 확인)",
-            "avgSalaryNum": null,
-            "salarySource": "사람인 기업정보 기준",
-            "summary": "협동로봇 및 제조 자동화 시스템 SI 전문기업으로, 2026.12.29 기준 기술 엔지니어 및 전기/제어 부문 3건의 채용이 진행 중입니다.",
-            "strengths": [
-                  "대구 달성군 테크노폴리스 소재로 영천·대구권 졸업생 통근 및 정착에 매우 유리",
-                  "협동로봇·산업용 로봇 통합(SI)과 전기/PLC 제어를 한 현장에서 경험 가능",
-                  "덕우전자 계열사로 안정적 수주 기반과 상여·복지 제도를 갖춘 강소기업"
-            ],
-            "skills": [
-                  "협동로봇 운용",
-                  "전기기능사",
-                  "전기산업기사"
-            ],
-            "fitDetail": "로봇사업부 티칭·시운전 및 자동화사업부 전기·PLC 제어 직무가 로봇전자과 교육과정과 완벽히 부합합니다.",
-            "applyMethod": "사람인 ㈜에이치알티로보틱스 채용 현황 페이지(3건)에서 희망 직무 선택 후 온라인 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/dnJVOG9Bd1pQSGlEcVBrUTRLdjR4QT09/company_nm/(%EC%A3%BC)%EC%97%90%EC%9D%B4%EC%B9%98%EC%95%8C%ED%8B%B0%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/SnpoMnhJMldHSFRHU3h6Ymo0czlsZz09/company_nm/%ED%9A%A8%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85(%EC%A3%BC)%20%EC%B0%BD%EC%9B%901%EA%B3%B5%EC%9E%A5",
+            "isNew": false,
+            "firstListedDate": "2026-12-21",
+            "weeksListed": 2
       },
       {
             "id": "open_ls_electric",
@@ -815,7 +898,10 @@
             ],
             "fitDetail": "수배전반·전력설비 엔지니어링과 PLC·스마트팩토리 자동화를 모두 보유해 전기 자격과 로봇·PLC 융합 역량이 가장 빛나는 대표 기업입니다.",
             "applyMethod": "사람인 엘에스일렉트릭㈜ 진행 중 공고 페이지 및 LS그룹 채용 사이트에서 신입 모집 요강을 확인하고 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/aldORlFaaVFXenlLNVI0K1QwakZZdz09/company_nm/%EC%97%98%EC%97%90%EC%8A%A4%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD(%EC%A3%BC)"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/aldORlFaaVFXenlLNVI0K1QwakZZdz09/company_nm/%EC%97%98%EC%97%90%EC%8A%A4%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD(%EC%A3%BC)",
+            "isNew": false,
+            "firstListedDate": "2026-12-21",
+            "weeksListed": 2
       },
       {
             "id": "open_kiceng",
@@ -849,40 +935,10 @@
             ],
             "fitDetail": "PLC 래더/HMI 프로그래밍, 전장 제어반 배선, 산업용·협동로봇 연동 실습 경험이 입사 즉시 활용됩니다.",
             "applyMethod": "사람인 ㈜케이아이씨이엔지 기업 채용 페이지에서 'PLC제어&로봇엔지니어(신입)' 공고를 선택해 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/LzF5czJWb0RqUHd3WmpucE1HZTZsZz09/company_nm/(%EC%A3%BC)%EC%BC%80%EC%9D%B4%EC%95%84%EC%9D%B4%EC%94%A8%EC%9D%B4%EC%97%94%EC%A7%80"
-      },
-      {
-            "id": "open_dongtan_robot",
-            "isOpenNow": true,
-            "isEnergyElectricGroup": false,
-            "deadlineText": "접수 중 (신입 모집)",
-            "jobTitle": "시스템 기구 / HW 설계 엔지니어 (물류·제조 자동화 로봇 셀, 신입)",
-            "portalLabel": "점핏 바로 지원",
-            "name": "물류·제조 로봇 자동화 기업 (동탄)",
-            "region": "수도권",
-            "shortLocation": "경기 화성시 동탄",
-            "address": "경기도 화성시 동탄 테크노밸리 권역",
-            "scaleType": "중소기업",
-            "employees": 60,
-            "employeesText": "시리즈B 투자유치 · 급성장",
-            "revenueText": "매출액 100억+ 규모",
-            "startingSalaryText": "신입 협의 (수습 3개월 100% 지급)",
-            "avgSalaryText": "면접 후 결정 (점핏 공고 확인)",
-            "avgSalaryNum": null,
-            "salarySource": "점핏 공고 기준",
-            "summary": "점핏을 통해 동탄 소재 물류·제조 자동화 로봇 셀 기업에서 신입 시스템 기구/HW 설계 엔지니어를 적극 채용 중입니다.",
-            "strengths": [
-                  "시리즈B 투자유치 및 매출 100억 이상 급성장 로보틱스 기업",
-                  "로봇·컨베이어·비전·센서가 연동되는 자동화 셀 전체 구조를 신입부터 경험 가능",
-                  "수습 3개월 급여 100% 지급 및 정규직 전환 트랙 운영"
-            ],
-            "skills": [
-                  "협동로봇 운용",
-                  "전기기능사"
-            ],
-            "fitDetail": "협동로봇 그리퍼·엔드이펙터 활용, 센서·비전 연동 자동화 셀 구축 프로젝트 경험이 핵심 어필 포인트입니다.",
-            "applyMethod": "점핏 공고 페이지(position/55728537)에서 상세 요강 확인 후 간편 지원할 수 있습니다.",
-            "applyUrl": "https://jumpit.saramin.co.kr/position/55728537"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/LzF5czJWb0RqUHd3WmpucE1HZTZsZz09/company_nm/(%EC%A3%BC)%EC%BC%80%EC%9D%B4%EC%95%84%EC%9D%B4%EC%94%A8%EC%9D%B4%EC%97%94%EC%A7%80",
+            "isNew": false,
+            "firstListedDate": "2026-12-16",
+            "weeksListed": 3
       },
       {
             "id": "open_mapo_sys",
@@ -916,7 +972,10 @@
             ],
             "fitDetail": "전기·전자 기초 지식, 제어 시스템 트러블슈팅 및 현장 시운전 실습 역량을 중심으로 지원서 작성이 유리합니다.",
             "applyMethod": "점핏 공고 페이지(position/55681019)에서 자격요건 확인 후 온라인 지원할 수 있습니다.",
-            "applyUrl": "https://jumpit.saramin.co.kr/position/55681019"
+            "applyUrl": "https://jumpit.saramin.co.kr/position/55681019",
+            "isNew": false,
+            "firstListedDate": "2026-12-16",
+            "weeksListed": 3
       },
       {
             "id": "open_hnpower",
@@ -951,7 +1010,10 @@
             ],
             "fitDetail": "연료전지 발전 설비의 제어반·전장 설계와 자동화 제어 역량에 전기산업기사·전기기능사 자격과 PLC/자동화 실습이 강점으로 직결됩니다.",
             "applyMethod": "사람인 에이치앤파워㈜ 공고 페이지(rec_idx=55855672)에서 바로 온라인 지원할 수 있습니다.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55855672"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55855672",
+            "isNew": false,
+            "firstListedDate": "2026-12-21",
+            "weeksListed": 2
       },
       {
             "id": "open_rainbow",
@@ -985,41 +1047,10 @@
             ],
             "fitDetail": "협동로봇 구동·제어, 전장 조립·테스트, 고객사 애플리케이션 기술지원에서 전공 실습 경험이 강력한 차별화 요소입니다.",
             "applyMethod": "사람인 ㈜레인보우로보틱스 채용 현황 페이지에서 진행 중 공고를 확인하고 온라인 지원하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/ZjlzdDNGQTdRVE1GSi9wY2FSVmJsZz09/company_nm/(%EC%A3%BC)%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4"
-      },
-      {
-            "id": "open_ase",
-            "isOpenNow": true,
-            "isEnergyElectricGroup": false,
-            "deadlineText": "~2027.01.02(토)",
-            "jobTitle": "PLC/전기제어/자동제어/전장설계 정규직 모집 공고 (신입·경력)",
-            "portalLabel": "사람인 바로 지원",
-            "name": "㈜에이에스이",
-            "region": "기타지역",
-            "shortLocation": "충청권 (천안·아산 권역)",
-            "address": "충청권 자동화·전장 제어 사업장",
-            "scaleType": "중소기업",
-            "employees": 40,
-            "employeesText": "자동제어·전장설계 전문",
-            "revenueText": "산업 자동화 제어 전문",
-            "startingSalaryText": "신입 정규직 협의 (면접 후 결정)",
-            "avgSalaryText": "면접 후 결정 (사람인 공고 확인)",
-            "avgSalaryNum": null,
-            "salarySource": "사람인 공고 기준",
-            "summary": "산업용 자동제어, PLC 프로그램, 전장설계 전문 엔지니어링 기업으로, 2027.01.02(토) 마감 공고로 PLC/전기제어/자동제어/전장설계 신입·경력 정규직을 채용 중입니다.",
-            "strengths": [
-                  "PLC·전기제어·자동제어·전장설계 신입 정규직 모집으로 전공 일치도 최상",
-                  "마감일 2027.01.02(토)까지 접수 가능",
-                  "제어반 설계부터 현장 PLC 시운전까지 실전 엔지니어 역량 습득 가능"
-            ],
-            "skills": [
-                  "전기기능사",
-                  "전기산업기사",
-                  "협동로봇 운용"
-            ],
-            "fitDetail": "전기기능사·전기산업기사 기반의 시퀀스·PLC 제어 및 전장 배선/설계 역량이 바로 실무로 연결됩니다.",
-            "applyMethod": "사람인 ㈜에이에스이 채용공고(rec_idx=55741962)에서 즉시 온라인 지원할 수 있습니다.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55741962"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/ZjlzdDNGQTdRVE1GSi9wY2FSVmJsZz09/company_nm/(%EC%A3%BC)%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4",
+            "isNew": false,
+            "firstListedDate": "2026-12-16",
+            "weeksListed": 3
       },
       {
             "id": "target_shinyoung",
@@ -1053,7 +1084,8 @@
             ],
             "fitDetail": "로봇 용접 라인 티칭·보전 및 공장 수배전·전기설비 유지보수 직무에 전기 자격과 로봇 실습이 직접 연계됩니다.",
             "applyMethod": "㈜신영 공식 홈페이지 채용 안내 및 사람인 관심기업 등록을 통해 수시·공채 공고를 확인하세요.",
-            "applyUrl": "https://www.shym.co.kr/"
+            "applyUrl": "https://www.shym.co.kr/",
+            "isNew": false
       },
       {
             "id": "target_khnp",
@@ -1087,7 +1119,8 @@
             ],
             "fitDetail": "원자력·수력 발전소 전기설비 점검, 계측제어 및 자동화 시스템 유지보수 직무에서 전기산업기사 등 국가기술자격이 핵심 가산점입니다.",
             "applyMethod": "한국수력원자력 공식 채용 사이트 및 사람인 채용현황에서 분기별 신입사원(대졸/고졸/전문대 수준) 공채 일정을 확인하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/SjNOeE1FK2NkTnFvM0wvYzhwNU4vZz09/company_nm/%ED%95%9C%EA%B5%AD%EC%88%98%EB%A0%A5%EC%9B%90%EC%9E%90%EB%A0%A5(%EC%A3%BC)"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/SjNOeE1FK2NkTnFvM0wvYzhwNU4vZz09/company_nm/%ED%95%9C%EA%B5%AD%EC%88%98%EB%A0%A5%EC%9B%90%EC%9E%90%EB%A0%A5(%EC%A3%BC)",
+            "isNew": false
       },
       {
             "id": "target_hdrobotics",
@@ -1121,7 +1154,8 @@
             ],
             "fitDetail": "산업용·협동로봇 티칭, 제어기 전장 점검, 고객사 현장 셋업 및 CS 직무에 전공 역량이 100% 직결됩니다.",
             "applyMethod": "HD현대로보틱스 공식 홈페이지 및 HD현대그룹 채용 포털에서 상·하반기 공채와 수시 채용을 확인하세요.",
-            "applyUrl": "http://www.hyundai-robotics.com"
+            "applyUrl": "http://www.hyundai-robotics.com",
+            "isNew": false
       },
       {
             "id": "target_poscodx",
@@ -1156,7 +1190,8 @@
             ],
             "fitDetail": "제철·이차전지 플랜트 EIC 제어, PLC/HMI 자동화, 현장 로봇 자동화 구축에 전기 자격과 로봇 융합 역량이 강점입니다.",
             "applyMethod": "포스코DX 공식 홈페이지 및 포스코그룹 채용 포털에서 정기·수시 채용 일정을 확인하세요.",
-            "applyUrl": "https://www.poscodx.com/"
+            "applyUrl": "https://www.poscodx.com/",
+            "isNew": false
       },
       {
             "id": "target_hd_electric",
@@ -1190,7 +1225,8 @@
             ],
             "fitDetail": "고압차단기·변압기 제조·시험·품질관리 및 공장 자동화 설비 보전에 전기산업기사·전기기능사 자격이 직접적으로 우대됩니다.",
             "applyMethod": "캐치 기업정보 및 HD현대그룹 채용 사이트에서 생산기술직·신입 수시 채용 공고를 정기 확인하세요.",
-            "applyUrl": "https://www.catch.co.kr/Comp/CompSummary/IP0497"
+            "applyUrl": "https://www.catch.co.kr/Comp/CompSummary/IP0497",
+            "isNew": false
       },
       {
             "id": "target_doosan_robotics",
@@ -1224,7 +1260,8 @@
             ],
             "fitDetail": "협동로봇 티칭, 그리퍼·비전·PLC 통합 자동화 셀 구현 경험이 가장 강력하게 평가됩니다.",
             "applyMethod": "두산로보틱스 공식 홈페이지 및 두산그룹 커리어(Career Doosan)에서 수시·공채 공고를 확인하세요.",
-            "applyUrl": "https://www.doosanrobotics.com/kr"
+            "applyUrl": "https://www.doosanrobotics.com/kr",
+            "isNew": false
       },
       {
             "id": "target_soosan_ens",
@@ -1258,7 +1295,8 @@
             ],
             "fitDetail": "발전소 계측제어·PLC 제어반 점검 및 전기설비 정비 직무에 전기산업기사·PLC 실습 역량이 직접 연결됩니다.",
             "applyMethod": "사람인 ㈜수산이앤에스 채용 현황 페이지에서 신입·경력 수시 공고를 확인하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/bXVMSG9OVzl0alkvT2gxTGNIMVR3dz09/company_nm/(%EC%A3%BC)%EC%88%98%EC%82%B0%EC%9D%B4%EC%95%A4%EC%97%90%EC%8A%A4"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/bXVMSG9OVzl0alkvT2gxTGNIMVR3dz09/company_nm/(%EC%A3%BC)%EC%88%98%EC%82%B0%EC%9D%B4%EC%95%A4%EC%97%90%EC%8A%A4",
+            "isNew": false
       },
       {
             "id": "target_semes",
@@ -1292,7 +1330,8 @@
             ],
             "fitDetail": "반도체 자동화 장비 전장 배선, PLC/모션 제어 트러블슈팅, 클린룸 셋업·유지보수 직무에 최적입니다.",
             "applyMethod": "세메스㈜ 공식 채용 사이트에서 정기·수시 채용 및 장비 CS 엔지니어 공고를 확인하세요.",
-            "applyUrl": "https://semes.com/"
+            "applyUrl": "https://semes.com/",
+            "isNew": false
       },
       {
             "id": "target_kps",
@@ -1326,7 +1365,8 @@
             ],
             "fitDetail": "발전설비 전기정비·계측제어 직무에 전기산업기사·전기기능사 자격과 자동화·로봇 정비 기초 역량이 완벽히 부합합니다.",
             "applyMethod": "한전KPS 채용 사이트 및 사람인 채용현황에서 상·하반기 NCS 신입사원 공채 공고를 확인하세요.",
-            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/QnJNY0hTejRYdU9ZcDVHS1VrRStmUT09/company_nm/%ED%95%9C%EC%A0%84kps?nomo=1"
+            "applyUrl": "https://www.saramin.co.kr/zf_user/company-info/view-inner-recruit/csn/QnJNY0hTejRYdU9ZcDVHS1VrRStmUT09/company_nm/%ED%95%9C%EC%A0%84kps?nomo=1",
+            "isNew": false
       },
       {
             "id": "target_kdn",
@@ -1360,13 +1400,78 @@
             ],
             "fitDetail": "전력계통 감시제어 설비 구축·유지보수 및 현장 OPGW/배전 자동화 직무에서 전기 자격과 제어·자동화 실습이 강점입니다.",
             "applyMethod": "한전KDN 공식 채용 홈페이지 및 캐치 채용정보에서 정기 공채 및 현장 기술직 공고를 확인하세요.",
-            "applyUrl": "https://www.catch.co.kr/Comp/RecruitInfo/767778"
+            "applyUrl": "https://www.catch.co.kr/Comp/RecruitInfo/767778",
+            "isNew": false
       }
 ];
 
-    const STORAGE_KEY_COMPANIES = "robot_elec_jobs_companies_v5";
+    // 4주 일시 비표시(쿨다운) 이력 — 영구 삭제가 아니며 cooldownUntil 이후 재노출 가능
+    const COOLDOWN_POSTINGS = [
+      {
+            "id": "open_gmtech",
+            "name": "㈜지엠텍",
+            "region": "영천 지역",
+            "jobTitle": "[영천] 자동차부품 조립 · 현장직/생산 부문 모집 (6건)",
+            "firstListedDate": "2026-12-16",
+            "removedDate": "2026-12-29",
+            "cooldownUntil": "2027-01-26",
+            "reason": "10~15개 정선 및 오래된 공고 우선 순환 제외 (4주 비표시 후 재노출 가능)"
+      },
+      {
+            "id": "open_vodarobotics",
+            "name": "㈜보다로보틱스 (경북지사)",
+            "region": "영남권",
+            "jobTitle": "경북지사 3D비전 및 로봇 엔지니어 & 영업 (경력무관)",
+            "firstListedDate": "2026-12-16",
+            "removedDate": "2026-12-29",
+            "cooldownUntil": "2027-01-26",
+            "reason": "10~15개 정선 및 오래된 공고 우선 순환 제외 (4주 비표시 후 재노출 가능)"
+      },
+      {
+            "id": "open_yujinrobot",
+            "name": "㈜유진로봇 (대구지사 포함)",
+            "region": "영남권",
+            "jobTitle": "스마트자동화시스템(대구지사 포함) · 로봇/제어 부문 7건 모집",
+            "firstListedDate": "2026-12-16",
+            "removedDate": "2026-12-29",
+            "cooldownUntil": "2027-01-26",
+            "reason": "10~15개 정선 및 오래된 공고 우선 순환 제외 (4주 비표시 후 재노출 가능)"
+      },
+      {
+            "id": "open_hrtrobotics",
+            "name": "㈜에이치알티로보틱스",
+            "region": "영남권",
+            "jobTitle": "로봇사업부 기술 엔지니어 · 자동화사업부(전기/제어) 모집",
+            "firstListedDate": "2026-12-16",
+            "removedDate": "2026-12-29",
+            "cooldownUntil": "2027-01-26",
+            "reason": "10~15개 정선 및 오래된 공고 우선 순환 제외 (4주 비표시 후 재노출 가능)"
+      },
+      {
+            "id": "open_dongtan_robot",
+            "name": "물류·제조 로봇 자동화 기업 (동탄)",
+            "region": "수도권",
+            "jobTitle": "시스템 기구 / HW 설계 엔지니어 (물류·제조 자동화 로봇 셀, 신입)",
+            "firstListedDate": "2026-12-16",
+            "removedDate": "2026-12-29",
+            "cooldownUntil": "2027-01-26",
+            "reason": "10~15개 정선 및 오래된 공고 우선 순환 제외 (4주 비표시 후 재노출 가능)"
+      },
+      {
+            "id": "open_ase",
+            "name": "㈜에이에스이",
+            "region": "기타지역",
+            "jobTitle": "PLC/전기제어/자동제어/전장설계 정규직 모집 공고 (신입·경력)",
+            "firstListedDate": "2026-12-16",
+            "removedDate": "2026-12-29",
+            "cooldownUntil": "2027-01-26",
+            "reason": "10~15개 정선 및 오래된 공고 우선 순환 제외 (4주 비표시 후 재노출 가능)"
+      }
+];
+
+    const STORAGE_KEY_COMPANIES = "robot_elec_jobs_companies_v7";
     const STORAGE_KEY_USER = "robot_elec_jobs_user_v2";
-    const STORAGE_KEY_ISSUE = "robot_elec_jobs_issue_v5";
+    const STORAGE_KEY_ISSUE = "robot_elec_jobs_issue_v7";
 
     const REGIONS = ["전체", "영천 지역", "영남권", "수도권", "기타지역"];
     const SKILLS = ["전체", "협동로봇 운용", "전기기능사", "전기산업기사", "전기정비·에너지"];
@@ -1400,6 +1505,7 @@
       searchQuery: "",
       sortBy: "region",
       bookmarkOnly: false,
+      newOnly: false,
       bookmarks: {},
       statuses: {},
       notes: {},
@@ -1515,6 +1621,7 @@
         if (state.selectedRegion !== "전체" && c.region !== state.selectedRegion) return false;
         if (state.selectedSkill !== "전체" && !(c.skills || []).includes(state.selectedSkill)) return false;
         if (state.bookmarkOnly && !state.bookmarks[c.id]) return false;
+        if (state.newOnly && !c.isNew) return false;
         if (q) {
           const haystack = [
             c.name, c.jobTitle, c.deadlineText, c.region, c.shortLocation, c.address,
@@ -1533,6 +1640,7 @@
         const order = { "영천 지역": 1, "영남권": 2, "수도권": 3, "기타지역": 4 };
         list.sort((a, b) => {
           if (a.isOpenNow !== b.isOpenNow) return a.isOpenNow ? -1 : 1;
+          if (Boolean(a.isNew) !== Boolean(b.isNew)) return a.isNew ? -1 : 1;
           return (order[a.region] || 9) - (order[b.region] || 9);
         });
       }
@@ -1569,6 +1677,22 @@
       } else {
         btnBm.classList.remove("bg-amber-50", "border-amber-300", "text-amber-800");
         btnBm.classList.add("bg-white", "border-slate-200", "text-slate-700");
+      }
+
+      const newOpenCount = openList.filter((c) => c.isNew).length;
+      const newCountEl = document.getElementById("weeklyNewCount");
+      if (newCountEl) newCountEl.textContent = newOpenCount;
+      const btnNew = document.getElementById("btnToggleNewOnly");
+      if (btnNew) {
+        if (state.newOnly) {
+          btnNew.classList.add("bg-rose-600", "text-white", "border-rose-600");
+          btnNew.classList.remove("bg-white", "text-rose-700", "border-rose-300");
+          btnNew.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>NEW만 보는 중 (${newOpenCount})</span>`;
+        } else {
+          btnNew.classList.remove("bg-rose-600", "text-white", "border-rose-600");
+          btnNew.classList.add("bg-white", "text-rose-700", "border-rose-300");
+          btnNew.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>NEW 공고만 보기 (${newOpenCount})</span>`;
+        }
       }
     }
 
@@ -1650,7 +1774,7 @@
       const resetBtn = document.getElementById("btnResetFilters");
 
       countEl.textContent = filtered.length;
-      const hasFilter = state.selectedRegion !== "전체" || state.selectedSkill !== "전체" || state.searchQuery.trim() !== "" || state.bookmarkOnly;
+      const hasFilter = state.selectedRegion !== "전체" || state.selectedSkill !== "전체" || state.searchQuery.trim() !== "" || state.bookmarkOnly || state.newOnly;
       resetBtn.classList.toggle("hidden", !hasFilter);
 
       if (filtered.length === 0) {
@@ -1672,10 +1796,11 @@
           : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200 text-slate-700">${escapeHtml(c.deadlineText)}</span>`;
 
         return `
-          <article data-company-id="${escapeHtml(c.id)}" class="company-card card-hover cursor-pointer bg-white rounded-2xl border ${c.isOpenNow ? "border-slate-200" : "border-slate-200/80 bg-slate-50/40"} p-5 flex flex-col justify-between shadow-sm">
+          <article data-company-id="${escapeHtml(c.id)}" class="company-card card-hover cursor-pointer rounded-2xl border ${c.isNew ? "border-rose-300 ring-2 ring-rose-100 bg-gradient-to-b from-rose-50/70 via-white to-white" : (c.isOpenNow ? "border-slate-200 bg-white" : "border-slate-200/80 bg-slate-50/40")} p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div class="flex flex-wrap items-center gap-1.5">
+                  ${c.isNew ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white tracking-wide shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-rose-200 animate-pulse"></span>NEW</span>` : ""}
                   ${openBadge}
                   <span class="px-2 py-0.5 rounded-md text-xs font-semibold border ${regionBadge}">${escapeHtml(c.region)}</span>
                   <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${scaleBadge}">${escapeHtml(c.scaleType)}</span>
@@ -1845,9 +1970,11 @@
         : `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-700">${escapeHtml(c.deadlineText)}</span>`;
 
       document.getElementById("modalBadges").innerHTML = `
+        ${c.isNew ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-rose-600 text-white tracking-wide">NEW</span>` : ""}
         ${openBadge}
         <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${regionBadge}">${escapeHtml(c.region)}</span>
         <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${scaleBadge}">${escapeHtml(c.scaleType)}</span>
+        ${c.isEnergyElectricGroup ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">⚡ 에너지·전기정비군</span>` : ""}
       `;
       document.getElementById("modalCompanyName").textContent = c.name;
       document.getElementById("modalJobTitle").textContent = c.jobTitle;
@@ -1937,6 +2064,7 @@
       state.selectedSkill = "전체";
       state.searchQuery = "";
       state.bookmarkOnly = false;
+      state.newOnly = false;
       document.getElementById("searchInput").value = "";
       renderAll();
     }
@@ -1975,6 +2103,15 @@
         state.bookmarkOnly = !state.bookmarkOnly;
         renderAll();
       });
+
+      const btnNewOnly = document.getElementById("btnToggleNewOnly");
+      if (btnNewOnly) {
+        btnNewOnly.addEventListener("click", () => {
+          state.newOnly = !state.newOnly;
+          if (state.newOnly) state.listingMode = "open";
+          renderAll();
+        });
+      }
 
       document.getElementById("btnResetFilters").addEventListener("click", resetFilters);
       document.getElementById("btnEmptyReset").addEventListener("click", resetFilters);
@@ -2025,6 +2162,7 @@
         const newItem = {
           id: "custom_" + Date.now(),
           isOpenNow: true,
+          isNew: true,
           deadlineText: document.getElementById("newDeadline").value.trim(),
           jobTitle: document.getElementById("newJobTitle").value.trim(),
           portalLabel: urlVal.includes("saramin") ? "사람인 바로 지원" : "채용공고 바로 지원",
